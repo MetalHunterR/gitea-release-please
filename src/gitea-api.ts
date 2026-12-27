@@ -425,6 +425,11 @@ export class GiteaApi {
     options: ScmReleaseOptions = {}
   ): Promise<ScmRelease> {
     const tagName = release.tag.toString();
+    if (options.makeLatest !== undefined) {
+      this.logger.warn(
+        'The make-latest option is not supported by Gitea and is ignored; Gitea picks the latest release itself'
+      );
+    }
     if (options.forceTag) {
       try {
         await this.request('POST', this.repoPath('/tags'), {

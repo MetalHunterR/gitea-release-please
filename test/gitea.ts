@@ -20,7 +20,7 @@ import * as os from 'os';
 import * as path from 'path';
 import {execFileSync} from 'child_process';
 import {Gitea, parsePullRequestNumber} from '../src/gitea';
-import {normalizeGiteaApiUrl} from '../src/gitea-api';
+import {GiteaApi, normalizeGiteaApiUrl} from '../src/gitea-api';
 import {RawContent} from '../src/updaters/raw-content';
 import {TagName} from '../src/util/tag-name';
 import {Version} from '../src/version';
@@ -640,6 +640,35 @@ describe('Gitea', function () {
         sha: 'abc123',
         url: 'https://gitea.test/owner/repo/releases/tag/v1.1.0',
       });
+    });
+
+    it('warns that makeLatest is not supported', async () => {
+      const warnings: string[] = [];
+      const noop = () => {};
+      nock(API)
+        .get('/repos/owner/repo')
+        .reply(200, {default_branch: 'main'})
+        .post(
+          '/repos/owner/repo/releases',
+          body => !('make_latest' in body) && !('makeLatest' in body)
+        )
+        .reply(201, {id: 5, tag_name: 'v1.1.0', html_url: 'u', draft: false});
+      const api = await GiteaApi.create({
+        owner: 'owner',
+        repo: 'repo',
+        apiUrl: API,
+        fetch,
+        logger: {
+          error: noop,
+          warn: (message: string) => warnings.push(message),
+          info: noop,
+          debug: noop,
+          trace: noop,
+        } as any,
+      });
+      await api.createRelease(release, {makeLatest: false});
+      expect(warnings).to.have.length(1);
+      expect(warnings[0]).to.include('make-latest');
     });
 
     it('creates the tag first when forceTag is set', async () => {
