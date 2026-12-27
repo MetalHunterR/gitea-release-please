@@ -220,6 +220,10 @@ defaults (those are documented in comments)
   // Absence defaults to false.
   "force-tag-creation": true
 
+  // Whether GitHub marks the release as the repository's latest release
+  // Absence leaves it to GitHub, which marks new releases as latest.
+  "make-latest": false,
+
   // Skip creating GitHub Releases
   // Absence defaults to false and Releases will be created. Release-Please still
   // requires releases to be tagged, so this option should only be used if you
@@ -286,6 +290,12 @@ defaults (those are documented in comments)
   // large numbers of packages at once.
   // absence defaults to false, causing calls to be issued concurrently.
   "sequential-calls": false,
+
+  // ignore `BEGIN_COMMIT_OVERRIDE` and `BEGIN_VERSION_OVERRIDE` sections in the
+  // body of merged pull requests, so that commit messages and versions can
+  // only come from the commits themselves.
+  // absence defaults to false, causing override sections to be used.
+  "ignore-pull-request-overrides": false,
 
 
   // per package configuration: at least one entry required.

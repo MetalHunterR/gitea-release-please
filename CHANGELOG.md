@@ -4,6 +4,48 @@
 
 [1]: https://www.npmjs.com/package/release-please?activeTab=versions
 
+## [17.13.1](https://github.com/googleapis/release-please/compare/v17.13.0...v17.13.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** require semver ^7.8.6 ([#3004](https://github.com/googleapis/release-please/issues/3004)) ([504ef70](https://github.com/googleapis/release-please/commit/504ef70faf0d2e1129b6849ccb1e3bd613ff039c))
+
+## [17.13.0](https://github.com/googleapis/release-please/compare/v17.12.1...v17.13.0) (2026-12-17)
+
+
+### Features
+
+* add ignore-pull-request-overrides option ([#2998](https://github.com/googleapis/release-please/issues/2998)) ([5864d18](https://github.com/googleapis/release-please/commit/5864d1836abadb4e9cadce8e447533eb57e7bcb2))
+
+
+### Bug Fixes
+
+* **php-yoshi:** validate BEGIN_VERSION_OVERRIDE versions as SemVer ([#3000](https://github.com/googleapis/release-please/issues/3000)) ([7743716](https://github.com/googleapis/release-please/commit/7743716e0629c068b31da10b258ba50efa038cb9))
+* validate the Release-As footer as a SemVer version ([#2995](https://github.com/googleapis/release-please/issues/2995)) ([17f456b](https://github.com/googleapis/release-please/commit/17f456b9a6005c9e76fca1e64f8f1577440c71be))
+
+## [17.12.1](https://github.com/googleapis/release-please/compare/v17.12.0...v17.12.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** bump node-html-parser to 9.0.22 to pull in css-what 8.1.0 ([#2990](https://github.com/googleapis/release-please/issues/2990)) ([d22aae7](https://github.com/googleapis/release-please/commit/d22aae747f52143c1cc1b2a23b24fd4a71d0fc1c))
+
+## [17.12.0](https://github.com/googleapis/release-please/compare/v17.11.2...v17.12.0) (2026-12-02)
+
+
+### Features
+
+* add make-latest option to control the GitHub latest release ([#2973](https://github.com/googleapis/release-please/issues/2973)) ([7b0c033](https://github.com/googleapis/release-please/commit/7b0c033f274ef7b1b854315b37f81546e22b38f5)), refs [#2317](https://github.com/googleapis/release-please/issues/2317)
+
+
+### Bug Fixes
+
+* allow prerelease-type and other root options in config schema ([#2916](https://github.com/googleapis/release-please/issues/2916)) ([fa67225](https://github.com/googleapis/release-please/commit/fa67225b42d8133331a1b48e89640b60e9ca6a23)), refs [#2814](https://github.com/googleapis/release-please/issues/2814)
+* commit author missing when using `--include-commit-authors` ([#2911](https://github.com/googleapis/release-please/issues/2911)) ([c589293](https://github.com/googleapis/release-please/commit/c589293ca38aee267b329f9bf9b26c9d6516a687))
+* **deps:** update minimatch to 11.0.10 ([#2981](https://github.com/googleapis/release-please/issues/2981)) ([0e3600b](https://github.com/googleapis/release-please/commit/0e3600bbc8817a8273b3a62af2ae9ace54d4650a))
+* treat capitalized feat types as features when bumping ([#2970](https://github.com/googleapis/release-please/issues/2970)) ([6118ca3](https://github.com/googleapis/release-please/commit/6118ca3dab83e5b27643da3fbe7bc9ad6fadf7dd))
+
 ## [17.11.2](https://github.com/googleapis/release-please/compare/v17.11.1...v17.11.2) (2026-08-24)
 
 

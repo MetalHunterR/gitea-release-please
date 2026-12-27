@@ -70,6 +70,10 @@
           "description": "Force the creation of a Git tag for the release. This is particularly useful when `draft` is enabled, because GitHub does not create a Git tag for draft releases until they are published. This 'lazy tag creation' causes release-please to fail to find the previous release, potentially generating incorrect changelogs. Setting this to `true` ensures the tag is created immediately. Defaults to `false`.",
           "type": "boolean"
         },
+        "make-latest": {
+          "description": "Whether GitHub marks the release as the repository's latest release. If unset, GitHub decides, and marks new releases as latest.",
+          "type": "boolean"
+        },
         "prerelease": {
           "description": "Create the GitHub release as prerelease. Defaults to `false`.",
           "type": "boolean"
@@ -443,6 +447,10 @@
           "description": "Whether to open pull requests/releases sequentially rather than concurrently. If you have many components, you may want to set this to avoid secondary rate limits.",
           "type": "boolean"
         },
+        "ignore-pull-request-overrides": {
+          "description": "Whether to ignore BEGIN_COMMIT_OVERRIDE and BEGIN_VERSION_OVERRIDE sections in the body of merged pull requests, so that commit messages and versions can only come from the commits themselves. Defaults to `false`.",
+          "type": "boolean"
+        },
         "label": {
           "description": "Comma-separated list of labels to add to newly opened pull request. These are used to identify release pull requests.",
           "type": "string"
@@ -472,6 +480,7 @@
     "commit-search-depth": true,
     "commit-batch-size": true,
     "sequential-calls": true,
+    "ignore-pull-request-overrides": true,
     "release-type": true,
     "bump-minor-pre-major": true,
     "bump-patch-for-minor-pre-major": true,
@@ -483,6 +492,7 @@
     "skip-changelog": true,
     "draft": true,
     "force-tag-creation": true,
+    "make-latest": true,
     "prerelease": true,
     "draft-pull-request": true,
     "label": true,

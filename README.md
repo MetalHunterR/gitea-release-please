@@ -105,6 +105,8 @@ The above commit message will contain:
 
 When a commit to the main branch has `Release-As: x.x.x` (case insensitive) in the **commit body**, Release Please will open a new pull request for the specified version.
 
+The value must be a [SemVer](https://semver.org/) version, such as `2.0.0` or `2.0.0-rc.1`. A leading `v` is allowed. Any other value is an error.
+
 **Empty commit example:**
 
 `git commit --allow-empty -m "chore: release 2.0.0" -m "Release-As: 2.0.0"` results in the following commit message:
@@ -136,6 +138,10 @@ commit message instead of the merged commit message.
 :warning: **Important:** This feature will not work with plain merges because
 release-please does not know which commit(s) to apply the override to. [We
 recommend using squash-merge instead](#linear-git-commit-history-use-squash-merge).
+
+To ignore override sections, so that commit messages can only come from the
+commits themselves, set `"ignore-pull-request-overrides": true` in your
+[manifest config](docs/manifest-releaser.md).
 
 ## Release Please bot does not create a release PR. Why?
 
